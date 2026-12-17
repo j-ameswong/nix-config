@@ -6,6 +6,11 @@
       description = "Where repositories are cloned, relative to $HOME. direnv trusts every .envrc under it.";
     };
 
+    configDir = lib.mkOption {
+      type = lib.types.str;
+      description = "Where this repo is cloned, relative to $HOME. ~/.agents links to its agents/ folder, so skills and instructions stay editable in place.";
+    };
+
     shell.enable = lib.mkEnableOption "zsh, CLI tools and runtimes, for machines no other dotfiles set up";
 
     git.signingKey = lib.mkOption {

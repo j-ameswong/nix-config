@@ -20,6 +20,12 @@ let
     "openrouter.env"
   ];
 
+  # Skills and global instructions shared by every agent; agents/skills/AGENTS.md describes them.
+  # Linked to the checkout rather than copied into the store, so they stay editable and an
+  # edit applies without a switch.
+  agentsDir = "${config.home.homeDirectory}/${config.my.configDir}/agents";
+  linkToCheckout = config.lib.file.mkOutOfStoreSymlink;
+
   agents-install = pkgs.writeShellApplication {
     name = "agents-install";
     runtimeInputs = [ pkgs.curl ];
@@ -92,6 +98,15 @@ in
       fi
     fi
   '';
+
+  # global.md is named so that no agent finds it by walking up from a working directory; each
+  # agent reads it once, from its own global location. claude.md imports it for Claude Code.
+  home.file = {
+    ".agents".source = linkToCheckout agentsDir;
+    ".codex/AGENTS.md".source = linkToCheckout "${agentsDir}/instructions/global.md";
+    ".claude/CLAUDE.md".source = linkToCheckout "${agentsDir}/instructions/claude.md";
+  };
+  xdg.configFile."opencode/AGENTS.md".source = linkToCheckout "${agentsDir}/instructions/global.md";
 
   # The deepseek agents, which a Codex coordinator delegates to with `opencode run --agent`.
   xdg.configFile."opencode/agents".source = ./opencode-agents;

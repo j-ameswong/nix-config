@@ -32,6 +32,17 @@ see the same toolchain as an interactive shell in that directory. Every `.envrc`
 `my.projectsDir` and `~/.t3` is trusted without `direnv allow`, because T3 Code starts agents in
 new worktrees.
 
+## Skills and global instructions
+
+`agents/` holds the skills and global instructions every agent shares, on both machines.
+`~/.agents` links to it, and `~/.codex/AGENTS.md`, `~/.config/opencode/AGENTS.md` and
+`~/.claude/CLAUDE.md` link to the files in `agents/instructions/`. The links point at this
+checkout (`my.configDir`) rather than the Nix store, so an edit applies at once; commit it and
+pull on the other machine. `agents/skills/AGENTS.md` has the rules for writing skills.
+The upstream skill sources the skills were adapted from (`addyosmani`, `mattpocock`,
+`cursor-plugins`) are submodules, so clone with `--recurse-submodules`, or run
+`git submodule update --init` after a pull.
+
 ## API keys
 
 OpenCode's DeepSeek and OpenRouter models read `DEEPSEEK_API_KEY` and `OPENROUTER_API_KEY`.

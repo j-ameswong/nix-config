@@ -1,0 +1,9 @@
+[submodule "agents/skills/addyosmani"]
+	path = agents/skills/addyosmani
+	url = https://github.com/addyosmani/agent-skills.git
+[submodule "agents/skills/mattpocock"]
+	path = agents/skills/mattpocock
+	url = https://github.com/mattpocock/skills.git
+[submodule "agents/skills/cursor-plugins"]
+	path = agents/skills/cursor-plugins
+	url = https://github.com/cursor/plugins.git

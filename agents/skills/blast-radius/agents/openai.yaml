@@ -1,0 +1,5 @@
+interface:
+  display_name: "Blast Radius"
+  short_description: "Find and prove what a change breaks elsewhere"
+policy:
+  allow_implicit_invocation: false
